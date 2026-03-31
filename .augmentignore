@@ -1,0 +1,200 @@
+# ============================================================================
+# AUGMENT IGNORE — Credit Optimization
+# ============================================================================
+# This file controls what Augment indexes. Smaller index = narrower retrieval
+# = fewer tokens = fewer credits per request.
+#
+# STRUCTURE:
+# - Section 1: Universal (always active in every repo)
+# - Section 2: Active for THIS repo (Capacitor + Phaser game)
+# - Section 3+: Commented-out profiles for other repo types
+#
+# USAGE IN OTHER REPOS:
+# 1. Copy this file to the new repo root
+# 2. Keep Section 1 as-is
+# 3. Comment out Section 2
+# 4. Uncomment the section matching your repo type
+# 5. Add any repo-specific entries at the bottom
+# ============================================================================
+
+
+# ===== SECTION 1: UNIVERSAL (always active) =================================
+
+# Build / generated
+dist/
+build/
+out/
+coverage/
+.cache/
+tmp/
+temp/
+**/*.gen.*
+
+# Dependencies
+node_modules/
+vendor/
+.venv/
+__pycache__/
+
+# Test artifacts
+**/__snapshots__/
+playwright-report/
+test-results/
+*.log
+
+# Binary / heavy files
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.gif
+**/*.svg
+**/*.ico
+**/*.mp4
+**/*.mov
+**/*.mp3
+**/*.wav
+**/*.ogg
+**/*.zip
+**/*.pdf
+**/*.woff
+**/*.woff2
+**/*.ttf
+**/*.eot
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Lock files (large, low signal)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# These two docs are reference-only, not needed for code retrieval
+AUGMENT_CREDIT_OPTIMIZATION.md
+AUGMENT_RUNBOOK.md
+AUGMENT_SETUP_GUIDE.md
+
+
+# ===== SECTION 2: CAPACITOR + PHASER GAME (active for this repo) ============
+
+# iOS native build artifacts
+ios/DerivedData/
+ios/App/Pods/
+ios/App/App.xcworkspace/
+ios/App/App.xcodeproj/xcuserdata/
+ios/capacitor-cordova-ios-plugins/
+
+# Android native build artifacts
+android/.gradle/
+android/app/build/
+android/build/
+android/capacitor-cordova-android-plugins/build/
+android/capacitor-cordova-android-plugins/
+*.apk
+*.aab
+*.ipa
+
+# Capacitor web assets copied to native
+android/app/src/main/assets/public/
+ios/App/App/public/
+
+# App icons & splash (binary images, no code value)
+AppIcons/
+resources/
+public/assets/splash/
+public/assets/audio/
+
+# Heavy docs — game design, checklists, guides (not code)
+# Keep pulse-architect.context.md if you want game design in context
+docs/
+GAME_DESIGN.md
+CONTRIBUTING.md
+TESTING_CHECKLIST.md
+TODO-ADMOB-PRODUCTION.md
+TODO_ATT_IMPLEMENTATION.md
+ads-sdk.md
+description.md
+# pulse-architect.context.md — KEEP INDEXED (lean technical context for agents)
+
+# In-source markdown (API docs, READMEs inside src/)
+src/**/*.md
+
+# Capacitor config is small, keep it indexed — no ignore needed
+# Scripts (shell scripts, low code value)
+scripts/
+
+
+# ===== SECTION 3: NEXT.JS + STORYBLOK (uncomment for Next.js repos) ========
+# .next/
+# .vercel/
+# .turbo/
+# out/
+# storyblok-component-types.d.ts
+# **/*.storyblok.json
+# public/
+# migrations/
+# .contentlayer/
+# .swc/
+
+# ===== SECTION 4: NEXT.JS + STORYBOOK (uncomment if repo uses Storybook) ===
+# storybook-static/
+# **/*.stories.tsx
+# **/*.stories.ts
+# **/*.stories.mdx
+# .storybook/
+
+# ===== SECTION 5: GRAPHQL / CODEGEN (uncomment for GQL repos) ==============
+# graphql-types/
+# src/generated/
+# **/*.generated.ts
+# **/*.generated.tsx
+# **/graphql.schema.json
+# **/schema.graphql
+# **/__generated__/
+
+# ===== SECTION 6: .NET SOLUTIONS (uncomment for .NET repos) =================
+# **/bin/
+# **/obj/
+# **/Debug/
+# **/Release/
+# **/*.user
+# **/*.suo
+# **/packages/
+# **/TestResults/
+# **/.vs/
+# **/publish/
+# **/wwwroot/lib/
+# **/Migrations/
+# **/nupkg/
+
+# ===== SECTION 7: REACT NATIVE + EXPO (uncomment for RN/Expo repos) ========
+# .expo/
+# ios/Pods/
+# ios/build/
+# ios/DerivedData/
+# android/.gradle/
+# android/app/build/
+# android/build/
+# **/*.jsbundle
+# **/*.hbc
+# .expo-shared/
+# web-build/
+# metro-cache/
+
+# ===== SECTION 8: NPM PACKAGES (uncomment for publishable npm packages) ====
+# lib/
+# es/
+# cjs/
+# umd/
+# types/
+# **/*.d.ts
+# **/*.map
+# examples/
+# demo/
+# playground/
+
+# ===== REPO-SPECIFIC ADDITIONS (add custom entries below) ===================
+
